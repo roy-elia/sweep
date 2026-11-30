@@ -1,7 +1,7 @@
 ---
 owner: roy-elia
 status: active
-last_updated: 2026-11-29
+last_updated: 2026-11-30
 source_of_truth: local
 tags: [index]
 ---
@@ -13,6 +13,7 @@ Purpose: shared, durable context for sweep. Read this before placing or finding 
 |---|---|---|---|
 | `docs/asset-pack.md` | How to replace Sweep's art and sounds with a manifest-driven asset pack | Touching `AssetPack.swift` or custom art/sound slots | roy-elia |
 | `docs/ui-architecture.md` | Sweep's single-shell UI: rail, status bar, module canvas | Changing the shell or navigation | roy-elia |
+| `docs/architecture.md` | Components, data flow, state and invariants | Changing structure or tracing how parts connect | roy-elia |
 
 ## Where does X go
 | I am producing | Put it in | Owning skill | Tracked |
