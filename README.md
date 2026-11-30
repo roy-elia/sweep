@@ -4,6 +4,8 @@
 
 A native SwiftUI app for macOS 26 that finds reclaimable space, checks for malware and tidies a Mac, and shows you every item before it changes anything.
 
+**[Try the demo](https://roy-elia.github.io/?demo=sweep)** · Simulated, runs in the browser; the app itself needs macOS. More projects: [roy-elia.github.io](https://roy-elia.github.io)
+
 ![Quick Check start screen](docs/screenshots/quick-check.png)
 
 | Cleanup results | Disk Map |
