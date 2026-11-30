@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paused Tab</title>
+  <link rel="icon" id="icon" href="icons/32.png">
+  <link rel="stylesheet" href="suspended.css">
+</head>
+<body>
+  <div class="frame">
+    <main>
+      <img class="app" src="icons/128.png" alt="">
+      <section class="card">
+        <p class="brand">Browser Care</p>
+        <h1>This tab took a nap</h1>
+        <div class="page">
+          <img id="favicon" alt="">
+          <div><div id="title"></div><div id="domain"></div></div>
+        </div>
+        <button id="wake">Wake It Up <span aria-hidden="true">→</span></button>
+        <p class="note">Sweep paused this tab to free memory. Nothing else changed.</p>
+      </section>
+    </main>
+  </div>
+  <script src="lib.js"></script>
+  <script src="suspended.js"></script>
+</body>
+</html>

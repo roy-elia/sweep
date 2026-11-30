@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser Care</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><h1>Browser Care</h1></header>
+
+  <!-- Overview / All Tabs; Settings replaces it and the content below -->
+  <div id="toolbar" role="tablist" aria-label="View">
+    <button role="tab" id="tab-overview" aria-selected="true" data-view="overview">Overview</button>
+    <button role="tab" id="tab-all" aria-selected="false" data-view="all">All Tabs <span id="tab-count" class="count"></span></button>
+  </div>
+
+  <div id="content">
+    <section id="overview" class="view">
+      <div id="current" class="current" hidden></div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="all" class="view" hidden>
+      <div class="search-bar">
+        <label class="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search tabs" aria-label="Search tabs" autocomplete="off">
+          <button id="clear-search" class="clear" aria-label="Clear search" title="Clear search" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#2a1660" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </label>
+        <button id="sort" class="square" aria-label="Sort tabs" title="Sort tabs" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M5 3L2.5 5.5M5 3l2.5 2.5M11 3v10m0 0l-2.5-2.5M11 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul id="sort-menu" class="menu" role="menu" aria-label="Sort tabs by" hidden></ul>
+      </div>
+      <div class="columns"><span>Name</span><span id="col-right">Memory</span></div>
+      <div id="list" role="list" aria-label="Open tabs"></div>
+    </section>
+
+    <section id="settings" class="view settings" aria-label="Settings" hidden>
+      <div class="settings-head">
+        <button id="back" class="back" aria-label="Back" title="Back">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+      <div class="setting-group">
+        <h3>Old Tabs</h3>
+        <p class="label" id="threshold-label">Mark tabs as old after</p>
+        <ul class="choices" id="threshold" role="radiogroup" aria-labelledby="threshold-label"></ul>
+        <div class="custom" id="custom-row" hidden>
+          <input id="custom-days" inputmode="numeric" maxlength="3" aria-label="Mark tabs as old after, in days">
+          <span>days</span>
+        </div>
+        <p class="error" id="custom-error" role="alert" hidden></p>
+        <p class="hint">Tabs open beyond this time appear here.</p>
+      </div>
+      <div class="setting-group">
+        <h3>Sweep</h3>
+        <p class="hint">Browser Care talks only to Sweep on this Mac. It sends nothing anywhere else, and keeps no record of the pages you visit.</p>
+        <button class="pill" id="settings-open-sweep">Open Sweep</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <button id="show-sweep" class="footer-btn" aria-label="Show Sweep" title="Show Sweep"><img src="icons/32.png" alt=""></button>
+    <span id="dot" class="dot" hidden></span>
+    <span class="wordmark">Sweep</span>
+    <button id="gear" class="footer-btn" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M11.3 1.5l.4 2.2c.6.2 1.2.5 1.7.9l2.1-.8 1.3 2.2-1.7 1.5c.1.6.1 1.3 0 1.9l1.7 1.5-1.3 2.2-2.1-.8c-.5.4-1.1.7-1.7.9l-.4 2.2H8.7l-.4-2.2c-.6-.2-1.2-.5-1.7-.9l-2.1.8-1.3-2.2 1.7-1.5a5.6 5.6 0 0 1 0-1.9L3.2 6l1.3-2.2 2.1.8c.5-.4 1.1-.7 1.7-.9l.4-2.2h2.6zM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" transform="translate(0 1)"/></svg>
+    </button>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button id="toast-undo" hidden>Undo</button></div>
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

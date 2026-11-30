@@ -1,0 +1,8 @@
+libyara 4.5.8, from the official release tarball
+https://github.com/VirusTotal/yara/archive/refs/tags/v4.5.8.tar.gz
+sha256 c322414975ff6f701149856613afdcd92a7e6939c284c798ae3c85618197efaa
+BSD-3-Clause, see LICENSE.
+
+Only libyara is vendored, unmodified. Built modules: tests, pe, elf, math, time, console, string,
+hash (CommonCrypto, no OpenSSL) and macho. Not built: dotnet, cuckoo, magic, dex, pb_tests, and the
+pe module's Authenticode parser (it needs OpenSSL). module.modulemap is Sweep's.

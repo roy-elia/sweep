@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Sweep Browser Cleanup",
+  "description": "A tab manager that clears duplicate and old tabs, pauses heavy tabs and shows what slows Chrome down. Talks only to Sweep on this Mac; nothing leaves it.",
+  "version": "1.2.2",
+  "minimum_chrome_version": "121",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2yFFWrGZTH2RP0s9X/QMX8uDSZDsmdDmU/HccaySEaThzh4OEWUDT8iVfruP+VT0xWMEnQNZvOULcuGTwgX3L+Oifl/Bfc4xF47/KnwJFfbC8JakL6YGdt/mBECLhk82lAFQTZcW/VQoVTDsvwOq3JPo3tdpsNvGfpQR4HY4dCz+CKfPVshb7PXaBmEAi0V5sVnX5f5LaPy0U4+U99PD4YqN6yQzSnUidUGYKz44q1pJVV3zXH38nqs10mv6pUSurdlInDSNkqyCQp7p3FBdX6LMCAzEf2XFXvaADEIJwpjIxpaUY3kzFhKfwPN117mA37sdki7R83x3ugKlcO7hiQIDAQAB",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs",
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "scripting",
+    "favicon",
+    "sessions",
+    "system.cpu",
+    "system.memory"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "incognito": "spanning",
+  "action": {
+    "default_title": "Sweep Browser Cleanup",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

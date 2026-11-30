@@ -1,0 +1,19 @@
+.build/
+dist/
+.DS_Store
+/docs/previews/
+.signing/
+scripts/perf/launchtime
+
+# --- ai-standard (section 13.2) ---
+input/
+output/
+temp/
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+.vscode/
+.idea/
+/Resources/Licensed/
