@@ -18,6 +18,7 @@ Sweep is a native macOS utility (SwiftUI, with a vendored C library) to inspect,
 | Need | File | Read when |
 |---|---|---|
 | Where files go, sources of truth | `docs/INDEX.md` | Placing or finding any file |
+| Architecture | `docs/architecture.md` | Changing structure or tracing how parts connect |
 | Product brief | `PRODUCT.md` | Judging scope or users |
 | Design direction | `DESIGN.md` | Any UI work |
 | UI architecture | `docs/ui-architecture.md` | Changing the shell, rail or modules |
