@@ -45,7 +45,7 @@ Requires macOS 26 (`Package.swift`).
 
 ## Permissions and network
 - Photos, AppleEvents, Full Disk Access, notifications, optional login item; the browser extension asks for all HTTP and HTTPS hosts.
-- Network: threat rules (Elastic from GitHub, YARA-Forge), MalwareBazaar, App Store lookups and app update feeds. ClamAV is external; its updater is run if present.
+- Network: threat rules (Elastic from GitHub, YARA-Forge), MalwareBazaar, App Store lookups and app update feeds. App Store lookups send installed apps' bundle IDs to Apple, and each app's Sparkle feed (`SUFeedURL`) is contacted. ClamAV is external; its updater is run if present.
 
 ## Build and test
 `scripts/test.sh`, `scripts/bundle.sh` (release build, local or ad-hoc signing), `scripts/install.sh`. CI (`.github/workflows/ci.yml`) runs the Swift build and tests; the app self-test required by `AGENTS.md` and bundling are local steps. Live tests are gated by `SWEEP_LIVE`.
